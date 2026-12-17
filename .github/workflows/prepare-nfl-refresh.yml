@@ -1,0 +1,89 @@
+name: Prepare NFL data refresh candidate
+on:
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Immutable currently published production source SHA
+        required: true
+        default: '07374b42f8fbbe4f875562b94de3ea3db2db64eb'
+        type: string
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_sha }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and validate NFL snapshot
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,time
+          from pathlib import Path
+          from datetime import datetime,timezone
+          import server
+          for key in ('stats','schedule'):
+              for attempt in range(4):
+                  server.fetch(key)
+                  if not server.state[key]['error'] and server.state[key]['rows']: break
+                  time.sleep(2**attempt)
+              if server.state[key]['error'] or not server.state[key]['rows']:
+                  raise SystemExit('Source failed: '+key)
+          data=server.build()
+          if data['season'] != 2026: raise SystemExit('Unexpected season')
+          weeks={}
+          for player in data['players']:
+              for game in player['games']:
+                  w=int(game['week'])
+                  if game['team']: weeks.setdefault(w,set()).add(game['team'])
+          complete=[int(g['week']) for g in data['games'] if str(g['home_score']).isdigit() and str(g['away_score']).isdigit()]
+          if not complete or max(complete)<14 or max(weeks,default=0)<14:
+              raise SystemExit('Source does not yet cover week 14')
+          if max(weeks)<max(complete)-1 or any(len(weeks.get(w,set()))<20 for w in range(1,15)):
+              raise SystemExit('Incomplete weekly team coverage')
+          root=Path('production-site')
+          dest=root/'data/data.json'
+          old=json.loads(dest.read_text(encoding='utf-8'))
+          mirror=root/'data.json'
+          mirror_matches=mirror.exists() and json.loads(mirror.read_text(encoding='utf-8'))==old
+          payload=json.dumps(data,separators=(',',':')).encode()
+          dest.write_bytes(payload)
+          changed=['data/data.json','data/refresh-status.json']
+          if mirror_matches:
+              mirror.write_bytes(payload)
+              changed.append('data.json')
+          status_path=root/'data/refresh-status.json'
+          status=json.loads(status_path.read_text(encoding='utf-8'))
+          now=datetime.now(timezone.utc).isoformat()
+          status['feeds']['NFL'].update(last_attempt=now,source_updated=data['sources']['stats']['updated'],cached=False,error=None,partial=False,warnings=[])
+          status_path.write_text(json.dumps(status,indent=2)+'\n',encoding='utf-8')
+          manifest_path=Path('.github/deployment-manifests/production-content-sha256.json')
+          manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
+          for path in changed:
+              if path not in manifest: raise SystemExit('Unexpected path '+path)
+              manifest[path]=hashlib.sha256((root/path).read_bytes()).hexdigest()
+          manifest_path.write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+          heres=next((p for p in data['players'] if p['name']=='Justin Herbert'),None)
+          print('Players:',len(data['players']),'weeks:',sorted(weeks),'latest completed:',max(complete))
+          print('Herbert weeks:',[g['week'] for g in heres['games']] if heres else 'unavailable')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('Approved static paths: '+','.join(sorted(changed))+'\n\n')
+              out.write('Latest stats week: '+str(max(weeks))+'\n')
+          PY
+      - name: Commit candidate only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add production-site/data/data.json production-site/data/refresh-status.json .github/deployment-manifests/production-content-sha256.json
+          if git diff --quiet -- production-site/data.json; then :; else git add production-site/data.json; fi
+          git diff --cached --quiet && { echo 'No changes'; exit 1; }
+          git commit -m 'Refresh NFL production snapshot through week 14'
+          git push origin HEAD:refs/heads/fix/nfl-refresh-${{ github.run_id }}
+          echo "Candidate SHA: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
