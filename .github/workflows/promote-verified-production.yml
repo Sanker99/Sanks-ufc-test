@@ -36,9 +36,9 @@ jobs:
     timeout-minutes: 60
     environment: production
     env:
-      PROMOTION_TARGET: ${{ github.event_name == 'push' && 'production' || inputs.target || 'test' }}
+      PROMOTION_TARGET: ${{ inputs.target || 'test' }}
       APPROVED_PATHS: ${{ inputs.approved_paths || (github.event_name == 'push' && 'data.json,data/data.json,data/refresh-status.json') || '' }}
-      TEST_RUN_ID: ${{ github.event_name == 'push' && '50170703436' || inputs.test_run_id || '' }}
+      TEST_RUN_ID: ${{ inputs.test_run_id || '' }}
       GH_TOKEN: ${{ github.token }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
