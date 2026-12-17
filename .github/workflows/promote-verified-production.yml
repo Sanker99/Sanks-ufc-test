@@ -37,7 +37,7 @@ jobs:
     environment: production
     env:
       PROMOTION_TARGET: ${{ inputs.target || 'test' }}
-      APPROVED_PATHS: ${{ inputs.approved_paths || (github.event_name == 'push' && 'data.json,data/data.json,data/refresh-status.json') || '' }}
+      APPROVED_PATHS: ${{ inputs.approved_paths || '' }}
       TEST_RUN_ID: ${{ inputs.test_run_id || '' }}
       GH_TOKEN: ${{ github.token }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
         if: env.PROMOTION_TARGET == 'test'
         with:
-          ref: ${{ inputs.candidate_sha || (github.event_name == 'push' && '7d290beb2f081ce6076e5a4ee9e0ef8a7686506b') || 'production/verified-site' }}
+          ref: ${{ inputs.candidate_sha || 'production/verified-site' }}
           path: candidate
           persist-credentials: false
       - uses: actions/setup-python@v5
