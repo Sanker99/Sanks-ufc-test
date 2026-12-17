@@ -5,7 +5,7 @@ on:
       base_sha:
         description: Immutable currently published production source SHA
         required: true
-        default: '07374b42f8fbbe4f875562b94de3ea3db2db64eb'
+        default: '7d290beb2f081ce6076e5a4ee9e0ef8a7686506b'
         type: string
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.base_sha || '07374b42f8fbbe4f875562b94de3ea3db2db64eb' }}
+          ref: ${{ inputs.base_sha || '7d290beb2f081ce6076e5a4ee9e0ef8a7686506b' }}
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
@@ -84,6 +84,6 @@ jobs:
           git add production-site/data/data.json production-site/data/refresh-status.json .github/deployment-manifests/production-content-sha256.json
           if git diff --quiet -- production-site/data.json; then :; else git add production-site/data.json; fi
           git diff --cached --quiet && { echo 'No changes'; exit 1; }
-          git commit -m 'Refresh NFL production snapshot through week 14'
+          git commit -m 'Refresh NFL production snapshot'
           git push origin HEAD:refs/heads/fix/nfl-refresh-${{ github.run_id }}
           echo "Candidate SHA: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
