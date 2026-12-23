@@ -15,20 +15,19 @@ def restore(photo):
 def main():
     photos=json.loads((ROOT/'data/athlete-photos.json').read_text(encoding='utf-8'))['photos']
     with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(restore,photos.values()))
-    from urllib.parse import urlparse
+    # Retire stale metadata even if the upstream news refresh was skipped.
     experience=ROOT/'data/lab-experience.json'
     if experience.exists():
-        def restore_helmet(entry):
-            relative=entry['path'];assert relative.startswith('assets/helmets/') and '..' not in relative
-            path=ROOT/relative
-            if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256']:return
-            assert urlparse(entry['image_url']).hostname=='www.helmethistory.com'
-            with urllib.request.urlopen(entry['image_url'],timeout=60) as response:raw=response.read()
-            assert hashlib.sha256(raw).hexdigest()==entry['sha256'],'Helmet asset hash mismatch'
-            path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
-        with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(restore_helmet,json.loads(experience.read_text(encoding='utf-8'))['helmets'].values()))
+        snapshot=json.loads(experience.read_text(encoding='utf-8'))
+        retired={'helmets','helmet_policy','issues'}
+        if retired.intersection(snapshot):
+            experience.write_text(json.dumps({k:v for k,v in snapshot.items() if k not in retired},indent=2,ensure_ascii=False),encoding='utf-8')
     dest=ROOT/'work/site';dest.mkdir(parents=True,exist_ok=True)
-    for directory in ['assets','data']:shutil.copytree(ROOT/directory,dest/directory,dirs_exist_ok=True)
+    # Older local builds may still contain retired helmet images. Never stage them.
+    stale=dest/'assets/helmets'
+    if stale.exists():shutil.rmtree(stale)
+    shutil.copytree(ROOT/'assets',dest/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('helmets'))
+    shutil.copytree(ROOT/'data',dest/'data',dirs_exist_ok=True)
     for file in ['index.html','sanks-header.png','data.json','injuries.json','ufc-data.json']:
         if (ROOT/file).exists():shutil.copyfile(ROOT/file,dest/file)
     for name in ['injuries.json','data.json']:

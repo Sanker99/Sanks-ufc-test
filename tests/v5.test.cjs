@@ -330,11 +330,14 @@ test('news is the starting route and all three sports publish ten linked article
  for(const sport of ['NFL','NCAA','UFC']){assert.ok(d.news[sport].articles.length>=5&&d.news[sport].articles.length<=10);assert.ok(d.news[sport].articles.every(a=>a.url.startsWith('https://')&&a.url.includes('/story/')))}
  assert.match(run('newsDeskMarkup()'),/TOP HEADLINES/);assert.equal((run('newsDeskMarkup()').match(/target="_blank"/g)||[]).length,Object.values(d.news).reduce((n,f)=>n+f.articles.length,0));
 });
-test('all scoped football teams have exact sourced helmet photos with verified bytes',()=>{
- const d=JSON.parse(fs.readFileSync(path.join(root,'data/lab-experience.json'))),college=JSON.parse(fs.readFileSync(path.join(root,'data/ncaa-data.json'))),nfl=JSON.parse(fs.readFileSync(path.join(root,'data/data.json')));
- for(const t of college.teams)assert.ok(d.helmets['NCAA:'+t.id],t.name);
- for(const key of new Set(nfl.games.flatMap(g=>[g.home,g.away])))assert.ok(d.helmets['NFL:'+key],key);
- const crypto=require('node:crypto');for(const entry of Object.values(d.helmets)){assert.ok(entry.source_url.startsWith('https://www.helmethistory.com/'));assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,entry.path))).digest('hex'),entry.sha256)}
+test('football matchups and live scores never render retired team helmet images',()=>{
+ const d=JSON.parse(fs.readFileSync(path.join(root,'data/lab-experience.json')));
+ assert.equal(d.helmets,undefined);assert.equal(d.helmet_policy,undefined);
+ const {run}=harness();run("labExperience={news:{},helmets:{'NFL:KC':{path:'assets/helmets/nfl-kc.png',team_name:'Chiefs'}}}");
+ const matchup=run("footballTeamMarkup('NFL','KC','Chiefs','home')");
+ assert.match(matchup,/Chiefs/i);assert.doesNotMatch(matchup,/team-helmet|assets\/helmets/);
+ const live=run("liveFootballTeam('NFL',{team:{abbreviation:'KC',name:'Chiefs'},homeAway:'home',score:'7'},{})");
+ assert.match(live,/Chiefs/i);assert.doesNotMatch(live,/team-helmet|assets\/helmets/);
 });
 test('matchups group by date, sort within the day, and preserve true zero-score records',()=>{
  const {run}=harness();run("data.games=[{date:'2020-01-01',time:'13:00',week:1,home:'AAA',away:'BBB',home_score:0,away_score:7},{date:'2020-01-08',time:'13:00',week:2,home:'AAA',away:'BBB',home_score:0,away_score:0}]");assert.equal(run("teamSeasonRecord('NFL','AAA')"),'0-1-1');

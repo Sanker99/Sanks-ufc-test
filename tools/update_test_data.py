@@ -40,7 +40,6 @@ def assess(name,payload):
     if name=='Experience':
         for sport,feed in payload.get('news',{}).items():
             if feed.get('error'):warnings.append(sport+' news: '+feed['error'])
-        if payload.get('issues'):warnings.append(str(len(payload['issues']))+' helmet source gaps')
     if name=='NFL_intelligence':
         if not payload.get('players'):raise ValueError('Empty NFL intelligence')
         warnings.append('Supplemental reserve/injury source; current player-specific ESPN reports take precedence by report time.')
