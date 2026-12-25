@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "policy_version": 4,
-  "updated": "2026-12-25T09:01:32.097825+00:00",
+  "updated": "2026-12-25T16:36:32.283948+00:00",
   "policy": "Explicit reports dated within 72 hours receive a colored check. Official NCAA reports must match both scheduled opponents and game date. Exempt, omitted, old and mismatched entries do not establish healthy/playing status. Current-season explicit IR/season-long reports may remain classified for 180 days.",
   "leagues": {
     "NFL": {
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-      "checked_at": "2026-12-25T09:01:32.097825+00:00",
-      "source_timestamp": "2026-12-25T09:01:28Z",
+      "checked_at": "2026-12-25T16:36:32.283948+00:00",
+      "source_timestamp": "2026-12-25T16:36:25Z",
       "scoped_teams": 32,
       "teams_seen": 32,
       "teams_with_current_reports": 32,
       "matched_entries": 733,
-      "stale_or_unknown_entries": 379,
+      "stale_or_unknown_entries": 393,
       "unmatched_entries": 67,
       "partial": false,
       "players": {
@@ -116,9 +116,9 @@
           "team_id": "22"
         },
         "00-0041370": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/5099542",
@@ -633,9 +633,9 @@
           "team_id": "33"
         },
         "00-0039232": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4601278",
@@ -644,9 +644,9 @@
           "team_id": "33"
         },
         "00-0040636": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4694334",
@@ -1095,9 +1095,9 @@
           "team_id": "29"
         },
         "00-0037244": {
-          "state": "questionable",
-          "label": "Doubtful",
-          "reason": "ESPN reports Doubtful; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Doubtful",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4243256",
@@ -1106,9 +1106,9 @@
           "team_id": "29"
         },
         "00-0037007": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4036063",
@@ -1920,9 +1920,9 @@
           "team_id": "5"
         },
         "00-0039895": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4600415",
@@ -2590,6 +2590,17 @@
           "source_athlete_id": "3919548",
           "team_id": "7"
         },
+        "00-0037414": {
+          "state": "questionable",
+          "label": "Questionable",
+          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "reported_status": "Questionable",
+          "reported_at": "2026-12-25T15:09Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4035270",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4035270",
+          "team_id": "8"
+        },
         "00-0039862": {
           "state": "available",
           "label": "Available",
@@ -2624,9 +2635,9 @@
           "team_id": "8"
         },
         "00-0039364": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Active",
           "reported_at": "2026-12-22T15:50Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4912274",
@@ -2635,9 +2646,9 @@
           "team_id": "8"
         },
         "00-0038940": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4361861",
@@ -2698,17 +2709,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/5081450",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "5081450",
-          "team_id": "8"
-        },
-        "00-0037414": {
-          "state": "unknown",
-          "label": "Unconfirmed",
-          "reason": "The player-specific report is missing a current date.",
-          "reported_status": "Out",
-          "reported_at": "2026-12-21T17:15Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4035270",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4035270",
           "team_id": "8"
         },
         "00-0039065": {
@@ -3063,6 +3063,50 @@
           "source_athlete_id": "4431346",
           "team_id": "9"
         },
+        "00-0032726": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T16:08Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/2971573",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "2971573",
+          "team_id": "34"
+        },
+        "00-0038608": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T15:53Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4429022",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4429022",
+          "team_id": "34"
+        },
+        "00-0034383": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T15:42Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/3117256",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "3117256",
+          "team_id": "34"
+        },
+        "00-0038618": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T15:37Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4686422",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4686422",
+          "team_id": "34"
+        },
         "00-0038705": {
           "state": "available",
           "label": "Available",
@@ -3116,17 +3160,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/4429059",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "4429059",
-          "team_id": "34"
-        },
-        "00-0038608": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-24T23:54Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4429022",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4429022",
           "team_id": "34"
         },
         "00-0038977": {
@@ -3206,17 +3239,6 @@
           "source_athlete_id": "4695705",
           "team_id": "34"
         },
-        "00-0038618": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-23T00:39Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4686422",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4686422",
-          "team_id": "34"
-        },
         "00-0037237": {
           "state": "available",
           "label": "Available",
@@ -3261,17 +3283,6 @@
           "source_athlete_id": "4243956",
           "team_id": "34"
         },
-        "00-0032726": {
-          "state": "unknown",
-          "label": "Unconfirmed",
-          "reason": "The player-specific report is missing a current date.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-22T02:37Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/2971573",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "2971573",
-          "team_id": "34"
-        },
         "00-0037457": {
           "state": "unknown",
           "label": "Unconfirmed",
@@ -3292,17 +3303,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/4244300",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "4244300",
-          "team_id": "34"
-        },
-        "00-0034383": {
-          "state": "unknown",
-          "label": "Unconfirmed",
-          "reason": "The player-specific report is missing a current date.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-21T05:42Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/3117256",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "3117256",
           "team_id": "34"
         },
         "00-0039816": {
@@ -3658,9 +3658,9 @@
           "team_id": "30"
         },
         "00-0040209": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4576129",
@@ -4351,9 +4351,9 @@
           "team_id": "24"
         },
         "00-0038553": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4241597",
@@ -4945,9 +4945,9 @@
           "team_id": "15"
         },
         "00-0040182": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4431664",
@@ -5473,9 +5473,9 @@
           "team_id": "17"
         },
         "00-0041316": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Active",
           "reported_at": "2026-12-22T12:22Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4688779",
@@ -5484,9 +5484,9 @@
           "team_id": "17"
         },
         "00-0041088": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Active",
           "reported_at": "2026-12-22T12:22Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4606666",
@@ -5649,9 +5649,9 @@
           "team_id": "18"
         },
         "00-0037250": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4429568",
@@ -6341,6 +6341,50 @@
           "source_athlete_id": "4569371",
           "team_id": "20"
         },
+        "00-0033787": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T16:11Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/3050478",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "3050478",
+          "team_id": "21"
+        },
+        "00-0030061": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T16:11Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/15835",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "15835",
+          "team_id": "21"
+        },
+        "00-0041483": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T15:23Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4431574",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4431574",
+          "team_id": "21"
+        },
+        "00-0040867": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-25T15:17Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4870795",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4870795",
+          "team_id": "21"
+        },
         "00-0034351": {
           "state": "available",
           "label": "Available",
@@ -6550,17 +6594,6 @@
           "source_athlete_id": "4567123",
           "team_id": "21"
         },
-        "00-0041483": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-23T21:51Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4431574",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4431574",
-          "team_id": "21"
-        },
         "00-0039398": {
           "state": "out",
           "label": "Out",
@@ -6570,39 +6603,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/4360698",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "4360698",
-          "team_id": "21"
-        },
-        "00-0040587": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-23T21:17Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4567802",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4567802",
-          "team_id": "21"
-        },
-        "00-0037002": {
-          "state": "available",
-          "label": "Available",
-          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-23T21:17Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4035624",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4035624",
-          "team_id": "21"
-        },
-        "00-0034844": {
-          "state": "out",
-          "label": "Out",
-          "reason": "ESPN reports Injured Reserve. Check the linked report for the reason and latest updates.",
-          "reported_status": "Injured Reserve",
-          "reported_at": "2026-12-23T21:08Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/3929630",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "3929630",
           "team_id": "21"
         },
         "00-0040160": {
@@ -6727,9 +6727,9 @@
           "team_id": "23"
         },
         "00-0035239": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/3932886",
@@ -6936,9 +6936,9 @@
           "team_id": "25"
         },
         "00-0036563": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4242488",
@@ -7640,9 +7640,9 @@
           "team_id": "10"
         },
         "00-0038514": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "state": "unknown",
+          "label": "Unconfirmed",
+          "reason": "The player-specific report is missing a current date.",
           "reported_status": "Questionable",
           "reported_at": "2026-12-22T12:23Z",
           "source_url": "https://www.espn.com/nfl/player/_/id/4367828",
@@ -8084,8 +8084,8 @@
     },
     "NCAA": {
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
-      "checked_at": "2026-12-25T09:01:32.097825+00:00",
-      "source_timestamp": "2026-12-25T09:01:31Z",
+      "checked_at": "2026-12-25T16:36:32.283948+00:00",
+      "source_timestamp": "2026-12-25T16:36:29Z",
       "scoped_teams": 75,
       "teams_seen": 72,
       "teams_with_current_reports": 24,
