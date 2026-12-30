@@ -1,23 +1,23 @@
 {
   "feeds": {
     "NFL": {
-      "last_attempt": "2026-12-30T03:45:20.966732+00:00",
+      "last_attempt": "2026-12-30T11:19:58.651687+00:00",
       "snapshot": "data/data.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:22.034513+00:00"
+      "source_updated": "2026-12-30T11:19:59.689186+00:00"
     },
     "NCAA": {
-      "last_attempt": "2026-12-30T03:45:23.248434+00:00",
+      "last_attempt": "2026-12-30T11:20:00.840614+00:00",
       "snapshot": "data/ncaa-data.json",
       "cached": true,
-      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ncaa_data.py\", line 118, in <module>\n    p=argparse.ArgumentParser();p.add_argument('--season',type=int,default=2026);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'data/ncaa-data.json');p.add_argument('--cache',type=Path,default=Path(__file__).resolve().parents[1]/'work/ncaa-cache');p.add_argument('--refresh',action='store_true');a=p.parse_args();build(a.season,a.out,a.cache,a.refresh)\n                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ncaa_data.py\", line 58, in build\n    assert schedule.get('events'),'No schedule for '+tid\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No schedule for 183\n",
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ncaa_data.py\", line 118, in <module>\n    p=argparse.ArgumentParser();p.add_argument('--season',type=int,default=2026);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'data/ncaa-data.json');p.add_argument('--cache',type=Path,default=Path(__file__).resolve().parents[1]/'work/ncaa-cache');p.add_argument('--refresh',action='store_true');a=p.parse_args();build(a.season,a.out,a.cache,a.refresh)\n                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ncaa_data.py\", line 58, in build\n    assert schedule.get('events'),'No schedule for '+tid\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No schedule for 52\n",
       "source_updated": "2026-11-19T00:24:39.664848+00:00"
     },
     "UFC": {
-      "last_attempt": "2026-12-30T03:45:28.931214+00:00",
+      "last_attempt": "2026-12-30T11:20:04.955663+00:00",
       "snapshot": "data/ufc-data.json",
       "cached": false,
       "error": null,
@@ -25,7 +25,7 @@
       "warnings": [
         "Historical mirror has no event in the last 14 days; check upstream freshness"
       ],
-      "source_updated": "2026-12-30T03:45:32.042852+00:00"
+      "source_updated": "2026-12-30T11:20:07.562246+00:00"
     },
     "UFC_cards": {
       "last_attempt": "2026-12-30T03:45:32.325861+00:00",
@@ -37,25 +37,25 @@
       "source_updated": "2026-12-30T03:45:33.812323+00:00"
     },
     "Weather": {
-      "last_attempt": "2026-12-30T03:45:44.777929+00:00",
+      "last_attempt": "2026-12-30T11:20:14.754893+00:00",
       "snapshot": "data/game-weather.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:48.226905+00:00"
+      "source_updated": "2026-12-30T11:20:17.965618+00:00"
     },
     "UFC_events": {
-      "last_attempt": "2026-12-30T03:45:38.959998+00:00",
+      "last_attempt": "2026-12-30T11:20:11.103073+00:00",
       "snapshot": "data/ufc-streak-events.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:39.016675+00:00"
+      "source_updated": "2026-12-30T11:20:11.154653+00:00"
     },
     "Availability": {
-      "last_attempt": "2026-12-30T03:45:39.174080+00:00",
+      "last_attempt": "2026-12-30T11:20:11.277104+00:00",
       "snapshot": "data/player-availability.json",
       "cached": false,
       "error": null,
@@ -63,28 +63,28 @@
       "warnings": [
         "NCAA: 24/75 teams with current matched reports"
       ],
-      "source_updated": "2026-12-30T03:45:39.237837+00:00"
+      "source_updated": "2026-12-30T11:20:11.338621+00:00"
     },
     "Verification": {
-      "last_attempt": "2026-12-30T03:45:41.699840+00:00",
+      "last_attempt": "2026-12-30T11:20:13.380250+00:00",
       "snapshot": "data/stat-verification.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:41.756493+00:00"
+      "source_updated": "2026-12-30T11:20:13.431554+00:00"
     },
     "Experience": {
-      "last_attempt": "2026-12-30T03:45:38.628384+00:00",
+      "last_attempt": "2026-12-30T11:20:10.039429+00:00",
       "snapshot": "data/lab-experience.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:38.682484+00:00"
+      "source_updated": "2026-12-30T11:20:10.089384+00:00"
     },
     "UFC_countries": {
-      "last_attempt": "2026-12-30T03:45:33.837097+00:00",
+      "last_attempt": "2026-12-30T11:20:07.843353+00:00",
       "snapshot": "data/ufc-countries.json",
       "cached": true,
       "error": "Traceback (most recent call last):\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ufc_countries.py\", line 44, in <module>\n    p=argparse.ArgumentParser();p.add_argument('--sources',type=Path);main(p.parse_args().sources)\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_ufc_countries.py\", line 39, in main\n    assert raw.startswith(b'\\x89PNG'), 'Invalid official flag';p.write_bytes(raw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Invalid official flag\n",
@@ -100,37 +100,41 @@
       "source_updated": "2026-12-30T03:45:36.542701+00:00"
     },
     "Event_times": {
-      "last_attempt": "2026-12-30T03:45:56.971661+00:00",
+      "last_attempt": "2026-12-30T11:20:24.933443+00:00",
       "snapshot": "data/event-times.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:57.038576+00:00"
+      "source_updated": "2026-12-30T11:20:25.000582+00:00"
     },
     "NFL_intelligence": {
-      "last_attempt": "2026-12-30T03:45:55.185325+00:00",
+      "last_attempt": "2026-12-30T11:20:22.421316+00:00",
       "snapshot": "data/nfl-intelligence.json",
-      "cached": true,
-      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_nfl_intelligence.py\", line 259, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_nfl_intelligence.py\", line 252, in main\n    result=build(list(indexed.values()),rows,sources,now)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_nfl_intelligence.py\", line 156, in build\n    raise ValueError('Current season roster or current-week injury file unavailable')\nValueError: Current season roster or current-week injury file unavailable\n",
-      "source_updated": "2026-12-29T10:03:20.459541+00:00"
+      "cached": false,
+      "error": null,
+      "partial": true,
+      "warnings": [
+        "Supplemental reserve/injury source; current player-specific ESPN reports take precedence by report time."
+      ],
+      "source_updated": "2026-12-30T11:20:22.479367+00:00"
     },
     "Fantasy_projections": {
-      "last_attempt": "2026-12-30T03:45:59.896703+00:00",
+      "last_attempt": "2026-12-30T11:20:27.008035+00:00",
       "snapshot": "data/fantasy-projections.json",
       "cached": true,
       "error": "Traceback (most recent call last):\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_fantasy_projections.py\", line 84, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_fantasy_projections.py\", line 69, in main\n    rows=parse_table(raw,position,season,week);counts[position]=len(rows);sources.append(url)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Sanks-ufc-test/Sanks-ufc-test/tools/build_fantasy_projections.py\", line 47, in parse_table\n    if dt.year!=season:raise ValueError('Wrong projection kickoff season')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Wrong projection kickoff season\n",
       "source_updated": "2026-12-28T19:03:26.016649+00:00"
     },
     "Team_rosters": {
-      "last_attempt": "2026-12-30T03:45:49.098336+00:00",
+      "last_attempt": "2026-12-30T11:20:18.768947+00:00",
       "snapshot": "data/team-rosters.json",
       "cached": false,
       "error": null,
       "partial": false,
       "warnings": [],
-      "source_updated": "2026-12-30T03:45:49.238538+00:00"
+      "source_updated": "2026-12-30T11:20:18.904814+00:00"
     }
   },
-  "checked_at": "2026-12-30T03:46:00.764181+00:00"
+  "checked_at": "2026-12-30T11:20:27.759248+00:00"
 }
