@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "policy_version": 4,
-  "updated": "2026-12-31T06:24:11.765106+00:00",
+  "updated": "2026-12-31T14:55:23.164592+00:00",
   "policy": "Explicit reports dated within 72 hours receive a colored check. Official NCAA reports must match both scheduled opponents and game date. Exempt, omitted, old and mismatched entries do not establish healthy/playing status. Current-season explicit IR/season-long reports may remain classified for 180 days.",
   "leagues": {
     "NFL": {
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-      "checked_at": "2026-12-31T06:24:11.765106+00:00",
-      "source_timestamp": "2026-12-31T06:24:06Z",
+      "checked_at": "2026-12-31T14:55:23.164592+00:00",
+      "source_timestamp": "2026-12-31T14:55:21Z",
       "scoped_teams": 32,
       "teams_seen": 32,
       "teams_with_current_reports": 32,
       "matched_entries": 738,
-      "stale_or_unknown_entries": 234,
+      "stale_or_unknown_entries": 233,
       "unmatched_entries": 62,
       "partial": false,
       "players": {
@@ -797,6 +797,17 @@
           "source_athlete_id": "4870847",
           "team_id": "33"
         },
+        "00-0039873": {
+          "state": "questionable",
+          "label": "Questionable",
+          "reason": "ESPN reports Questionable; participation remains uncertain.",
+          "reported_status": "Questionable",
+          "reported_at": "2026-12-31T13:23Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4426883",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4426883",
+          "team_id": "2"
+        },
         "00-0035689": {
           "state": "questionable",
           "label": "Questionable",
@@ -1026,17 +1037,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/4684527",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "4684527",
-          "team_id": "2"
-        },
-        "00-0039469": {
-          "state": "unknown",
-          "label": "Unconfirmed",
-          "reason": "The player-specific report is missing a current date.",
-          "reported_status": "Active",
-          "reported_at": "2026-12-15T20:38Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4427348",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4427348",
           "team_id": "2"
         },
         "00-0031610": {
@@ -4339,6 +4339,17 @@
           "source_athlete_id": "3121003",
           "team_id": "13"
         },
+        "00-0040221": {
+          "state": "available",
+          "label": "Available",
+          "reason": "ESPN reports Active. This is a source designation, not a guarantee of game-day participation.",
+          "reported_status": "Active",
+          "reported_at": "2026-12-31T13:21Z",
+          "source_url": "https://www.espn.com/nfl/player/_/id/4429018",
+          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          "source_athlete_id": "4429018",
+          "team_id": "24"
+        },
         "00-0035202": {
           "state": "available",
           "label": "Available",
@@ -4469,17 +4480,6 @@
           "source_url": "https://www.espn.com/nfl/player/_/id/4374269",
           "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
           "source_athlete_id": "4374269",
-          "team_id": "24"
-        },
-        "00-0040221": {
-          "state": "questionable",
-          "label": "Questionable",
-          "reason": "ESPN reports Questionable; participation remains uncertain.",
-          "reported_status": "Questionable",
-          "reported_at": "2026-12-29T12:07Z",
-          "source_url": "https://www.espn.com/nfl/player/_/id/4429018",
-          "source_feed": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-          "source_athlete_id": "4429018",
           "team_id": "24"
         },
         "00-0038553": {
@@ -8139,8 +8139,8 @@
     },
     "NCAA": {
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
-      "checked_at": "2026-12-31T06:24:11.765106+00:00",
-      "source_timestamp": "2026-12-31T06:24:10Z",
+      "checked_at": "2026-12-31T14:55:23.164592+00:00",
+      "source_timestamp": "2026-12-31T14:55:13Z",
       "scoped_teams": 75,
       "teams_seen": 72,
       "teams_with_current_reports": 24,
